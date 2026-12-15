@@ -13,8 +13,11 @@ def get_engine():
     cfg = st.secrets["database"]
     url = URL.create(
         drivername="postgresql+psycopg2",
-        username=cfg["user"], password=cfg["password"],
-        host=cfg["host"], port=int(cfg["port"]), database=cfg["dbname"],
+        username=str(cfg["user"]).strip(),
+        password=str(cfg["password"]).strip(),
+        host=str(cfg["host"]).strip(),
+        port=int(cfg["port"]),
+        database=str(cfg["dbname"]).strip(),
         query={"sslmode": "require"},
     )
     return create_engine(url, pool_pre_ping=True)
